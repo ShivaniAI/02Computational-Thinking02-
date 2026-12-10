@@ -25,36 +25,36 @@
 <section id="mission0">
 <div class="mission"><strong>LET'S TRY 1</strong><br>Three children travel on a straight road. The table shows how far each one travels and how much time they take. Who is moving fastest? Remember: we must compare distance travelled in one second.</div>
 <table class="data"><thead><tr><th>Child</th><th>Distance</th><th>Time</th><th>Speed</th></tr></thead><tbody><tr><td>Aarav</td><td>300 m</td><td>60 s</td><td>?</td></tr><tr><td>Meera</td><td>600 m</td><td>60 s</td><td>?</td></tr><tr><td>Kabir</td><td>480 m</td><td>40 s</td><td>?</td></tr></tbody></table>
-<div class="formula">Average speed = Total distance ÷ Total time</div>
+<div class="formula">Speed = Distance ÷ Time</div>
 <div class="question">Who is moving the fastest?</div>
-<div class="choices" id="choices0"><button class="choice" data-value="atlas">Aarav — 5 m/s</button><button class="choice" data-value="nova">Meera — 10 m/s</button><button class="choice" data-value="orion">Kabir — 12 m/s</button></div>
-<div class="actions"><button id="check0">Evaluate evidence</button><button class="secondary" id="hint0">Show a calculation hint</button></div><div class="feedback" id="feedback0" aria-live="polite">Show your reasoning: calculate all three average speeds before selecting.</div>
+<div class="choices" id="choices0"><button class="choice" data-value="a">Aarav — 5 m/s</button><button class="choice" data-value="b">Meera — 10 m/s</button><button class="choice" data-value="c">Kabir — 12 m/s</button></div>
+<div class="actions"><button id="check0">Check my answer</button><button class="secondary" id="hint0">Show a calculation hint</button></div><div class="feedback" id="feedback0" aria-live="polite">Calculate each speed and then choose your answer.</div>
 </section>
 <section id="mission1" class="hidden">
 <div class="mission"><strong>LET'S TRY 2</strong><br>A toy car moves along a straight track. We note its distance after every 2 seconds. Look at the graph. Which line shows the car moving at the same speed all the time?</div>
 <canvas id="graph" width="720" height="390" aria-label="Distance-time graph showing two data sets"></canvas><div class="graphkey"><span><i class="dot"></i>Run A: (0,0), (2,4), (4,8), (6,12)</span><span><i class="dot" style="background:#ffd477"></i>Run B: (0,0), (2,2), (4,8), (6,18)</span></div>
 <div class="question">What does the graph tell us?</div>
 <div class="choices" id="choices1"><button class="choice" data-value="a">A. The blue line shows equal distances covered in equal time intervals.</button><button class="choice" data-value="b">B. The yellow line shows equal distances covered in equal time intervals.</button><button class="choice" data-value="c">C. Both lines show the same speed.</button></div>
-<div class="actions"><button id="check1">Interpret graph</button><button class="secondary" id="hint1">Show a graph hint</button></div><div class="feedback" id="feedback1" aria-live="polite">Look at how much the distance increases every 2 seconds. Is the increase always the same?</div>
+<div class="actions"><button id="check1">Check my answer</button><button class="secondary" id="hint1">Show a graph hint</button></div><div class="feedback" id="feedback1" aria-live="polite">Look at how much the distance increases every 2 seconds. Is the increase always the same?</div>
 </section>
 <section id="mission2" class="hidden">
 <div class="mission"><strong>LET'S TRY 3</strong><br>Riya walks 150 metres in 25 seconds. She writes a small program to find her speed, but she puts the numbers in the wrong order. Can you fix it?</div>
 <div style="background:#0b1729;border:1px solid #304766;border-radius:12px;padding:14px;font:13px/1.8 ui-monospace,monospace;color:#d6e7ff;overflow:auto"><span style="color:#8da9c9">// Distance = 150 m, Time = 25 s</span><br><span style="color:#64e2df">function</span> calculateSpeed(distance, time) {<br>&nbsp;&nbsp;<span style="color:#64e2df">let</span> speed = time / distance;<br>&nbsp;&nbsp;<span style="color:#64e2df">return</span> speed;<br>}<br><span style="color:#8da9c9">// Wrong answer: 0.167 m/s</span></div>
 <div class="question">What should the program calculate?</div>
 <div class="choices" id="choices2"><button class="choice" data-value="a">A. Distance ÷ time</button><button class="choice" data-value="b">B. Distance × time</button><button class="choice" data-value="c">C. Time ÷ distance</button></div>
-<div class="actions"><button id="check2">Run the corrected logic</button><button class="secondary" id="hint2">Show a debugging hint</button></div><div class="feedback" id="feedback2" aria-live="polite">Speed tells us how much distance is covered in one second. So divide distance by time.</div>
+<div class="actions"><button id="check2">Check my answer</button><button class="secondary" id="hint2">Show a debugging hint</button></div><div class="feedback" id="feedback2" aria-live="polite">Speed tells us how much distance is covered in one second. So divide distance by time.</div>
 </section>
 <section id="mission3" class="hidden">
 <div class="mission"><strong>LET'S TRY 4</strong><br>A school bus travels 3 km at a speed of 36 km/h. How much time will it take? Can it complete the trip in 5 minutes?</div>
 <div class="formula">Time = Distance ÷ Speed</div>
 <div class="question">How much time will the bus take?</div>
 <div class="choices" id="choices3"><button class="choice" data-value="a">A. 5 minutes</button><button class="choice" data-value="b">B. 10 minutes</button><button class="choice" data-value="c">C. 3 minutes</button></div>
-<div class="actions"><button id="check3">Submit rescue plan</button><button class="secondary" id="hint3">Show a unit-conversion hint</button></div><div class="feedback" id="feedback3" aria-live="polite">First divide 3 km by 36 km/h. The answer is in hours. Then multiply by 60 to get minutes.</div>
+<div class="actions"><button id="check3">Check my answer</button><button class="secondary" id="hint3">Show a unit-conversion hint</button></div><div class="feedback" id="feedback3" aria-live="polite">First divide 3 km by 36 km/h. The answer is in hours. Then multiply by 60 to get minutes.</div>
 </section>
 <section id="finish" class="hidden completion"><div class="trophy">🏆</div><h2>Investigation complete</h2><p id="finishText">You have completed the Motion investigation.</p><p id="finishSummary" class="sub"></p><button id="restart">Replay all missions</button></section>
 </main>
 <aside class="panel side">
-<h2>Investigator's notebook</h2><p class="sub">Use the science and CT tools below as you work through the cases.</p>
+<h2>Quick help</h2><p class="sub">Read these simple reminders if you get stuck.</p>
 <h3>Science ideas to remember</h3><ul><li>Motion means a change in position with time.</li><li>Speed tells us how fast something moves.</li><li>Speed = distance ÷ time.</li><li>Distance is measured in metres (m) or kilometres (km).</li><li>Time is measured in seconds (s) or hours (h).</li><li>Speed is measured in m/s or km/h.</li></ul>
 <h3>Thinking skills</h3><div><span class="skill">Break a problem</span><span class="skill">Find a pattern</span><span class="skill">Follow steps</span><span class="skill">Find a mistake</span></div>
 <h3>Steps to solve a question</h3><ol><li>Read the question carefully.</li><li>Write down the distance and time.</li><li>Use the correct formula.</li><li>Check your answer and its unit.</li></ol>
@@ -66,12 +66,12 @@
 <p><a href="index.html">← Back to activity hub</a></p>
 </aside>
 </div>
-<div class="footer">Peepul–JigyasaAI · Grade 9 Physics · Motion · Learn by investigating, modelling and debugging.</div>
+<div class="footer">Peepul–JigyasaAI · Grade 9 Physics · Motion · Learn with everyday examples.</div>
 </div>
 <script>
 (function(){
-const answers=['orion','a','a','a'];
-const titles=['Mission 1 · Evidence Room','Mission 2 · Graph Lab','Mission 3 · Debug Lab','Mission 4 · Rescue Plan'];
+const answers=['c','a','a','a'];
+const titles=['Mission 1 · Who is faster?','Mission 2 · Toy car graph','Mission 3 · Fix the mistake','Mission 4 · School bus'];
 const subs=['Find who is moving faster.','Read a distance–time graph.','Find and correct a mistake.','Solve a school bus journey problem.'];
 let current=0,score=0,completed=[false,false,false,false],attempts=0,correct=0,selected=[null,null,null,null],hintUsed=[false,false,false,false];
 const $=id=>document.getElementById(id);
@@ -85,8 +85,8 @@ const explanations=[
 'Correct. Speed = 150 ÷ 25 = 6 m/s. The program had divided time by distance. You fixed the mistake by dividing distance by time.',
 'Correct. Time = 3 ÷ 36 hour = 1/12 hour. 1/12 × 60 = 5 minutes. The bus takes 5 minutes.'
 ];
-function evaluate(i){if(!selected[i]){setFeedback(i,'Select an option before submitting. Explain your choice using the evidence.','bad');return;}attempts++;if(selected[i]===answers[i]){correct++;if(!completed[i]){score+=hintUsed[i]?15:20;completed[i]=true;}setFeedback(i,explanations[i]+' '+(hintUsed[i]?'Hint used: 15 points earned.':'20 points earned.'),'good');document.querySelectorAll('#choices'+i+' .choice').forEach(b=>{if(b.dataset.value===answers[i])b.classList.add('correct');});updateStats();if(completed.every(Boolean)){setTimeout(showFinish,650);}}else{setFeedback(i,'Not yet. Recheck the data and the relationship. Try another option; your score is awarded only once per mission.','bad');document.querySelectorAll('#choices'+i+' .choice').forEach(b=>{if(b.dataset.value===selected[i])b.classList.add('wrong');});updateStats();}}
-for(let i=0;i<4;i++){$('check'+i).addEventListener('click',()=>evaluate(i));$('hint'+i).addEventListener('click',()=>{hintUsed[i]=true;const hints=['Calculate distance divided by time for each vehicle. Compare the three answers in m/s.','A uniform motion graph is a straight line with constant gradient. Compare distance changes over equal time intervals.','Check the order of division. The output unit should be metres per second: m ÷ s.','1.8 ÷ 36 gives hours. Multiply the number of hours by 60 to convert to minutes.'];setFeedback(i,hints[i]);});}
+function evaluate(i){if(!selected[i]){setFeedback(i,'Choose one answer first.','bad');return;}attempts++;if(selected[i]===answers[i]){correct++;if(!completed[i]){score+=hintUsed[i]?15:20;completed[i]=true;}setFeedback(i,explanations[i]+' '+(hintUsed[i]?'Hint used: 15 points earned.':'20 points earned.'),'good');document.querySelectorAll('#choices'+i+' .choice').forEach(b=>{if(b.dataset.value===answers[i])b.classList.add('correct');});updateStats();if(completed.every(Boolean)){setTimeout(showFinish,650);}}else{setFeedback(i,'Not quite. Try again. Look at the numbers and use the formula.','bad');document.querySelectorAll('#choices'+i+' .choice').forEach(b=>{if(b.dataset.value===selected[i])b.classList.add('wrong');});updateStats();}}
+for(let i=0;i<4;i++){$('check'+i).addEventListener('click',()=>evaluate(i));$('hint'+i).addEventListener('click',()=>{hintUsed[i]=true;const hints=['Divide each child's distance by the time. Compare the three speeds.','Look for a straight line. Does the distance go up by the same amount every 2 seconds?','Speed = distance ÷ time. Use metres divided by seconds.','3 ÷ 36 gives time in hours. Multiply by 60 to change hours into minutes.'];setFeedback(i,hints[i]);});}
 function showMission(i){current=i;document.querySelectorAll('[id^="mission"]').forEach(el=>el.classList.add('hidden'));$('finish').classList.add('hidden');$('mission'+i).classList.remove('hidden');$('missionTitle').textContent=titles[i];$('missionSub').textContent=subs[i];document.querySelectorAll('.tab').forEach((b,n)=>b.classList.toggle('active',n===i));}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showMission(Number(b.dataset.tab))));
 function showFinish(){document.querySelectorAll('[id^="mission"]').forEach(el=>el.classList.add('hidden'));$('finish').classList.remove('hidden');$('missionTitle').textContent='Investigation complete';$('missionSub').textContent='Review your evidence and reflect on your thinking.';$('finishText').textContent='You earned '+score+' out of 80 points across four Grade 9 motion investigations.';$('finishSummary').textContent='Attempts: '+attempts+' · Correct submissions: '+correct+' · Accuracy: '+Math.round(correct/attempts*100)+'%. You practised scientific reasoning and computational thinking.';document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));}
