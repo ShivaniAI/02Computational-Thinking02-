@@ -59,7 +59,7 @@
 <h3>Thinking skills</h3><div><span class="skill">Break a problem</span><span class="skill">Find a pattern</span><span class="skill">Follow steps</span><span class="skill">Find a mistake</span></div>
 <h3>Steps to solve a question</h3><ol><li>Read the question carefully.</li><li>Write down the distance and time.</li><li>Use the correct formula.</li><li>Check your answer and its unit.</li></ol>
 <h3>Try it yourself</h3><p>Change the distance and time. See how the speed changes. What happens if the distance stays the same but the time becomes shorter?</p>
-<div class="fieldrow"><label class="field">Distance (m)<input id="distance" type="number" min="0" max="5000" value="150"></label><label class="field">Time (s)<input id="time" type="number" min="1" max="600" value="25"></label></div>
+<div class="fieldrow"><label class="field">Distance (m)<input id="distance" type="number" min="0" max="5000" value="150" inputmode="decimal" autocomplete="off" oninput="updateMotionCalculator()" onchange="updateMotionCalculator()"></label><label class="field">Time (s)<input id="time" type="number" min="1" max="600" value="25" inputmode="decimal" autocomplete="off" oninput="updateMotionCalculator()" onchange="updateMotionCalculator()"></label></div>
 <div class="simresult"><div><b id="simSpeed">6.00 m/s</b><small>Average speed</small></div><div><b id="simKmh">21.60 km/h</b><small>Equivalent speed</small></div></div>
 <p class="note">Simulator updates as you change the values. Zero or negative time is not valid.</p>
 <h3>Think about it</h3><p>Which question was easiest? How did the graph help you understand motion? Why is it important to use distance ÷ time for speed?</p>
@@ -69,6 +69,8 @@
 <div class="footer">Peepul–JigyasaAI · Grade 9 Physics · Motion · Learn with everyday Indian school-life examples. 🇮🇳</div>
 </div>
 <script>
+window.updateMotionCalculator=function(){var distance=document.getElementById('distance');var time=document.getElementById('time');var speed=document.getElementById('simSpeed');var kmh=document.getElementById('simKmh');if(!distance||!time||!speed||!kmh)return;var rawDistance=distance.value;var rawTime=time.value;var d=Number(rawDistance);var t=Number(rawTime);if(rawDistance.trim()===''||rawTime.trim()===''||!Number.isFinite(d)||!Number.isFinite(t)||d<0||t<=0){speed.textContent='Check inputs';kmh.textContent='—';return;}var value=d/t;speed.textContent=value.toFixed(2)+' m/s';kmh.textContent=(value*3.6).toFixed(2)+' km/h';};
+
 (function(){
 const answers=['c','a','a','a'];
 const titles=['Mission 1 · Who is faster?','Mission 2 · Toy car graph','Mission 3 · Fix the mistake','Mission 4 · School bus'];
@@ -93,7 +95,7 @@ function showFinish(){document.querySelectorAll('[id^="mission"]').forEach(el=>e
 $('restart').addEventListener('click',()=>{score=0;completed=[false,false,false,false];attempts=0;correct=0;selected=[null,null,null,null];hintUsed=[false,false,false,false];for(let i=0;i<4;i++){setFeedback(i,'Ready for a fresh investigation.');document.querySelectorAll('#choices'+i+' .choice').forEach(b=>b.classList.remove('selected','correct','wrong'));}updateStats();showMission(0);});
 function drawGraph(){const c=$('graph'),ctx=c.getContext('2d'),w=c.width,h=c.height,L=65,R=25,T=25,B=55,pw=w-L-R,ph=h-T-B;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0d192b';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#29425f';ctx.lineWidth=1;ctx.font='13px system-ui';ctx.fillStyle='#a9bad2';for(let t=0;t<=6;t++){let x=L+pw*t/6;ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,T+ph);ctx.stroke();ctx.fillText(String(t),x-4,T+ph+22);}for(let d=0;d<=20;d+=4){let y=T+ph-ph*d/20;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();ctx.fillText(String(d),L-28,y+4);}ctx.fillStyle='#e4efff';ctx.fillText('Time (s)',w/2-25,h-10);ctx.save();ctx.translate(17,h/2+20);ctx.rotate(-Math.PI/2);ctx.fillText('Distance (m)',0,0);ctx.restore();function line(points,color){ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();points.forEach((p,i)=>{let x=L+pw*p[0]/6,y=T+ph-ph*p[1]/20;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();points.forEach(p=>{let x=L+pw*p[0]/6,y=T+ph-ph*p[1]/20;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();});}line([[0,0],[2,4],[4,8],[6,12]],'#64e2df');line([[0,0],[2,2],[4,8],[6,18]],'#ffd477');}
 drawGraph();
-function simulator(){const distanceInput=$('distance'),timeInput=$('time');if(!distanceInput||!timeInput)return;const rawD=distanceInput.value.trim(),rawT=timeInput.value.trim();const d=Number(rawD),t=Number(rawT);if(rawD===''||rawT===''||!Number.isFinite(d)||!Number.isFinite(t)||d<0||t<=0){$('simSpeed').textContent='Check inputs';$('simKmh').textContent='—';return;}const s=d/t;$('simSpeed').textContent=s.toFixed(2)+' m/s';$('simKmh').textContent=(s*3.6).toFixed(2)+' km/h';}
+function simulator(){window.updateMotionCalculator();}
 document.addEventListener('input',function(event){if(event.target && (event.target.id==='distance'||event.target.id==='time'))simulator();},true);
 document.addEventListener('change',function(event){if(event.target && (event.target.id==='distance'||event.target.id==='time'))simulator();},true);
 document.addEventListener('keyup',function(event){if(event.target && (event.target.id==='distance'||event.target.id==='time'))simulator();},true);
