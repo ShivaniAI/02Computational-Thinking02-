@@ -27,28 +27,28 @@
 <table class="data"><thead><tr><th>Child</th><th>Distance</th><th>Time</th><th>Speed</th></tr></thead><tbody><tr><td>Ananya</td><td>300 m</td><td>60 s</td><td>?</td></tr><tr><td>Rohan</td><td>600 m</td><td>60 s</td><td>?</td></tr><tr><td>Ishita</td><td>480 m</td><td>40 s</td><td>?</td></tr></tbody></table>
 <div class="formula">Speed = Distance ÷ Time</div>
 <div class="question">Who is moving the fastest?</div>
-<div class="choices" id="choices0"><button type="button" class="choice" data-value="a">Aarav — 5 m/s</button><button class="choice" data-value="b">Meera — 10 m/s</button><button class="choice" data-value="c">Kabir — 12 m/s</button></div>
+<div class="choices" id="choices0"><button type="button" class="choice" data-value="a">Ananya — 5 m/s</button><button type="button" class="choice" data-value="b">Rohan — 10 m/s</button><button type="button" class="choice" data-value="c">Ishita — 12 m/s</button></div>
 <div class="actions"><button id="check0">Check my answer</button><button class="secondary" id="hint0">Show a calculation hint</button></div><div class="feedback" id="feedback0" aria-live="polite">Calculate each speed and then choose your answer.</div>
 </section>
 <section id="mission1" class="hidden">
 <div class="mission"><strong>LET'S TRY 2</strong><br>At the school science fair, Priya rolls a toy car along a straight track. The class notes its distance after every 2 seconds. Look at the graph. Which line shows the car moving at the same speed all the time?</div>
 <canvas id="graph" width="720" height="390" aria-label="Distance-time graph showing two data sets"></canvas><div class="graphkey"><span><i class="dot"></i>Run A: (0,0), (2,4), (4,8), (6,12)</span><span><i class="dot" style="background:#ffd477"></i>Run B: (0,0), (2,2), (4,8), (6,18)</span></div>
 <div class="question">What does the graph tell us?</div>
-<div class="choices" id="choices1"><button class="choice" data-value="a">A. The blue line shows equal distances covered in equal time intervals.</button><button class="choice" data-value="b">B. The yellow line shows equal distances covered in equal time intervals.</button><button class="choice" data-value="c">C. Both lines show the same speed.</button></div>
+<div class="choices" id="choices1"><button type="button" class="choice" data-value="a">A. The blue line shows equal distances covered in equal time intervals.</button><button type="button" class="choice" data-value="b">B. The yellow line shows equal distances covered in equal time intervals.</button><button type="button" class="choice" data-value="c">C. Both lines show the same speed.</button></div>
 <div class="actions"><button id="check1">Check my answer</button><button class="secondary" id="hint1">Show a graph hint</button></div><div class="feedback" id="feedback1" aria-live="polite">Look at how much the distance increases every 2 seconds. Is the increase always the same?</div>
 </section>
 <section id="mission2" class="hidden">
 <div class="mission"><strong>LET'S TRY 3</strong><br>Priya walks 150 metres in 25 seconds. She writes a small program to find her speed, but she puts the numbers in the wrong order. Can you fix it?</div>
 <div style="background:#f4f7ff;border:1px solid #cbd8ed;border-radius:12px;padding:14px;font:13px/1.8 ui-monospace,monospace;color:#26304a;overflow:auto"><span style="color:#8da9c9">// Distance = 150 m, Time = 25 s</span><br><span style="color:#64e2df">function</span> calculateSpeed(distance, time) {<br>&nbsp;&nbsp;<span style="color:#64e2df">let</span> speed = time / distance;<br>&nbsp;&nbsp;<span style="color:#64e2df">return</span> speed;<br>}<br><span style="color:#8da9c9">// Wrong answer: 0.167 m/s</span></div>
 <div class="question">What should the program calculate?</div>
-<div class="choices" id="choices2"><button class="choice" data-value="a">A. Distance ÷ time</button><button class="choice" data-value="b">B. Distance × time</button><button class="choice" data-value="c">C. Time ÷ distance</button></div>
+<div class="choices" id="choices2"><button type="button" class="choice" data-value="a">A. Distance ÷ time</button><button type="button" class="choice" data-value="b">B. Distance × time</button><button type="button" class="choice" data-value="c">C. Time ÷ distance</button></div>
 <div class="actions"><button id="check2">Check my answer</button><button class="secondary" id="hint2">Show a debugging hint</button></div><div class="feedback" id="feedback2" aria-live="polite">Speed tells us how much distance is covered in one second. So divide distance by time.</div>
 </section>
 <section id="mission3" class="hidden">
 <div class="mission"><strong>LET'S TRY 4</strong><br>A school bus takes children from their colony to school. It travels 3 km at a speed of 36 km/h. How much time will the journey take?</div>
 <div class="formula">Time = Distance ÷ Speed</div>
 <div class="question">How much time will the bus take?</div>
-<div class="choices" id="choices3"><button class="choice" data-value="a">A. 5 minutes</button><button class="choice" data-value="b">B. 10 minutes</button><button class="choice" data-value="c">C. 3 minutes</button></div>
+<div class="choices" id="choices3"><button type="button" class="choice" data-value="a">A. 5 minutes</button><button type="button" class="choice" data-value="b">B. 10 minutes</button><button type="button" class="choice" data-value="c">C. 3 minutes</button></div>
 <div class="actions"><button id="check3">Check my answer</button><button class="secondary" id="hint3">Show a unit-conversion hint</button></div><div class="feedback" id="feedback3" aria-live="polite">First divide 3 km by 36 km/h. The answer is in hours. Then multiply by 60 to get minutes.</div>
 </section>
 <section id="finish" class="hidden completion"><div class="trophy">🏆</div><h2>Investigation complete</h2><p id="finishText">You have completed the Motion investigation.</p><p id="finishSummary" class="sub"></p><button id="restart">Replay all missions</button></section>
@@ -78,9 +78,9 @@ const $=id=>document.getElementById(id);
 function updateStats(){$('score').textContent=score;$('done').textContent=completed.filter(Boolean).length+'/4';$('accuracy').textContent=attempts?Math.round(correct/attempts*100)+'%':'—';$('progress').style.width=(completed.filter(Boolean).length*25)+'%';}
 function setFeedback(i,msg,type){const el=$('feedback'+i);el.textContent=msg;el.className='feedback'+(type?' '+type:'');}
 function choose(i,value){selected[i]=value;document.querySelectorAll('#choices'+i+' .choice').forEach(b=>{b.classList.toggle('selected',b.dataset.value===value);b.classList.remove('correct','wrong');});}
-document.querySelectorAll('.choices').forEach((group)=>{const i=Number(group.id.replace('choices',''));group.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>choose(i,b.dataset.value)));});
+document.addEventListener('click',function(event){const button=event.target.closest('.choice');if(!button)return;const group=button.closest('.choices');if(!group)return;const i=Number(group.id.replace('choices',''));choose(i,button.dataset.value);},true);
 const explanations=[
-'Correct. Ananya: 300 ÷ 60 = 5 m/s. Rohan: 600 ÷ 60 = 10 m/s. Ishita: 480 ÷ 40 = 12 m/s. Ishita is fastest because he covers the most distance in one second.',
+'Correct. Ananya: 300 ÷ 60 = 5 m/s. Rohan: 600 ÷ 60 = 10 m/s. Ishita: 480 ÷ 40 = 12 m/s. Ishita is fastest because she covers the most distance in one second.',
 'Correct. The blue line goes up by 4 m every 2 seconds. So the toy car covers equal distances in equal time. This is called uniform motion.',
 'Correct. Speed = 150 ÷ 25 = 6 m/s. The program had divided time by distance. You fixed the mistake by dividing distance by time.',
 'Correct. Time = 3 ÷ 36 hour = 1/12 hour. 1/12 × 60 = 5 minutes. The school bus takes 5 minutes.'
