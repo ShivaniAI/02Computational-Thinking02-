@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10233f">
@@ -11,7 +11,7 @@
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">PEEPUL–JIGYASAAI · SCIENCE QUEST</div><div class="grade">GRADE 9 · CBSE</div></header>
+<header class="top"><div class="brand">PEEPUL–JIGYASAAI · SCIENCE QUEST</div><div class="grade">GRADE 9 · CBSE</div><button type="button" id="languageToggle" aria-label="Change language" style="border:1px solid #8ba49a;border-radius:999px;padding:8px 13px;background:#fffefa;color:#245c49;font-weight:800;cursor:pointer;white-space:nowrap">English</button></header>
 <section class="hero"><div><div class="eyebrow">Physics + Computational Thinking</div><h1>MISSION <span>FORCE</span></h1><p>Help four friends solve everyday physics mysteries. Observe, predict, test your idea and debug mistakes as you explore Force and Laws of Motion.</p></div><div class="hero-art" aria-label="Rocket and science symbols">🚀<div><small>THINK · TEST · EXPLAIN</small></div></div></section>
 <a class="back" href="index.html">← Back to activity hub</a>
 <div class="layout">
@@ -56,4 +56,41 @@ $("mass").addEventListener("input",updateForce);$("acceleration").addEventListen
 render();updateForce();
 })();
 </script>
-</body></html>
+
+<script>
+(function(){
+ const pairs=[["MISSION FORCE | Grade 9 Physics + Computational Thinking","मिशन बल | कक्षा 9 भौतिक विज्ञान + कंप्यूटेशनल थिंकिंग"],["Physics + Computational Thinking","भौतिक विज्ञान + कंप्यूटेशनल थिंकिंग"],["GRADE 9 · CBSE","कक्षा 9 · CBSE"],["Help four friends solve everyday physics mysteries. Observe, predict, test your idea and debug mistakes as you explore Force and Laws of Motion.","चार दोस्तों की रोज़मर्रा की भौतिक विज्ञान की पहेलियाँ सुलझाने में मदद करें। बल और गति के नियम सीखते हुए ध्यान से देखें, अनुमान लगाएँ, अपना विचार जाँचें और गलतियाँ सुधारें।"],["THINK · TEST · EXPLAIN","सोचें · जाँचें · समझाएँ"],["← Back to activity hub","← गतिविधियों के मुख्य पृष्ठ पर जाएँ"],["MISSION 1 OF 5","मिशन 1 / 5"],["Choose a mission","एक मिशन चुनें"],["⚡ Force calculator","⚡ बल कैलकुलेटर"],["Use Newton's second law:","न्यूटन का दूसरा नियम:"],["Force = mass × acceleration","बल = द्रव्यमान × त्वरण"],["Mass (kg)","द्रव्यमान (kg)"],["Acceleration (m/s²)","त्वरण (m/s²)"],["Force needed","आवश्यक बल"],["Change either value. The answer updates automatically.","कोई भी मान बदलें। जवाब अपने आप बदल जाएगा।"],["🧠 Think like a problem-solver","🧠 समस्या सुलझाने वाले की तरह सोचें"],["1. Decompose:","1. भागों में बाँटें:"],["What information is given?","कौन-सी जानकारी दी गई है?"],["2. Find a pattern:","2. पैटर्न पहचानें:"],["What changes when you push harder?","ज़ोर से धक्का देने पर क्या बदलता है?"],["3. Make an algorithm:","3. चरण बनाएँ:"],["Which steps solve the problem?","कौन-से चरण समस्या हल करेंगे?"],["4. Debug:","4. गलती सुधारें:"],["Can you spot and correct a mistake?","क्या आप गलती पहचानकर ठीक कर सकते हैं?"],["Learn by trying, checking and improving. No login needed.","कोशिश करके, जाँचकर और सुधार करके सीखें। लॉगिन की ज़रूरत नहीं।"],["Push or pull?","धक्का या खिंचाव?"],["Mission 1 · Identify the force","मिशन 1 · बल पहचानें"],["At school, Aanya pushes a heavy classroom table while Kabir pulls a drawer open. Both are applying a force.","स्कूल में आन्या भारी मेज़ को धक्का देती है और कबीर दराज़ खींचकर खोलता है। दोनों बल लगा रहे हैं।"],["Which statement best describes a force?","बल को कौन-सा कथन सही तरह बताता है?"],["A force is only a push.","बल केवल धक्का है।"],["A force is only a pull.","बल केवल खिंचाव है।"],["A force can be a push or a pull.","बल धक्का भी हो सकता है और खिंचाव भी।"],["A force is the same as speed.","बल और चाल एक ही चीज़ हैं।"],["Think about both actions: pushing the table and pulling the drawer.","दोनों काम सोचें: मेज़ को धक्का देना और दराज़ खींचना।"],["Correct! A force is a push or pull. It can change an object's motion, direction or shape.","सही! बल धक्का या खिंचाव होता है। यह किसी वस्तु की गति, दिशा या आकार बदल सकता है।"],["You classified two examples by looking for a shared feature. That is pattern recognition.","आपने दो उदाहरणों में एक जैसी बात पहचानी। इसे पैटर्न पहचानना कहते हैं।"],["The school bus","स्कूल की बस"],["Mission 2 · Inertia","मिशन 2 · जड़त्व"],["Meera is standing in a school bus. When the driver suddenly applies the brakes, Meera's body tends to move forward.","मीरा स्कूल बस में खड़ी है। जब चालक अचानक ब्रेक लगाता है, तो मीरा का शरीर आगे की ओर झुकता है।"],["Why does Meera move forward?","मीरा आगे की ओर क्यों जाती है?"],["Her body tends to keep moving due to inertia.","जड़त्व के कारण उसका शरीर आगे बढ़ते रहना चाहता है।"],["The bus pulls her forward with a magnet.","बस चुंबक से उसे आगे खींचती है।"],["Gravity suddenly becomes stronger.","गुरुत्वाकर्षण अचानक बढ़ जाता है।"],["The brakes push her forward.","ब्रेक उसे आगे धक्का देते हैं।"],["An object resists a change in its state of rest or motion. This property has a name beginning with 'i'.","कोई वस्तु अपनी विराम या गति की अवस्था में बदलाव का विरोध करती है। इस गुण को जड़त्व कहते हैं।"],["That's inertia! Her body was moving with the bus and tends to continue moving when the bus slows down.","यह जड़त्व है! उसका शरीर बस के साथ चल रहा था और बस धीमी होने पर भी आगे बढ़ता रहना चाहता है।"],["You used a real-life observation to identify the physics rule. This is abstraction: focus on the important idea.","आपने रोज़मर्रा के उदाहरण से विज्ञान का नियम पहचाना। ज़रूरी बात पर ध्यान देना अमूर्तन कहलाता है।"],["The loaded trolley","सामान से भरी ट्रॉली"],["Mission 3 · Newton's second law","मिशन 3 · न्यूटन का दूसरा नियम"],["At the school science fair, Aarav pushes two trolleys with the same force. One trolley is empty and the other carries books.","स्कूल के विज्ञान मेले में आरव दो ट्रॉलियों को बराबर बल से धक्का देता है। एक ट्रॉली खाली है और दूसरी में किताबें हैं।"],["Which trolley gets greater acceleration?","किस ट्रॉली में अधिक त्वरण होगा?"],["The trolley carrying books.","किताबों वाली ट्रॉली।"],["The empty trolley.","खाली ट्रॉली।"],["Both get exactly the same acceleration.","दोनों में बराबर त्वरण होगा।"],["Neither trolley can move.","कोई भी ट्रॉली नहीं चलेगी।"],["For the same force, a smaller mass gets a greater acceleration. Remember a = F ÷ m.","एक ही बल लगाने पर कम द्रव्यमान वाली वस्तु में अधिक त्वरण होता है। याद रखें: a = F ÷ m।"],["Correct! With the same force, the empty trolley (smaller mass) accelerates more. Acceleration depends on force and mass.","सही! बराबर बल लगाने पर खाली ट्रॉली (कम द्रव्यमान) में अधिक त्वरण होगा। त्वरण बल और द्रव्यमान पर निर्भर करता है।"],["You compared two cases while keeping force the same. This is a controlled comparison.","आपने बल को समान रखकर दो स्थितियों की तुलना की। इसे नियंत्रित तुलना कहते हैं।"],["The cricket catch","क्रिकेट में कैच"],["Mission 4 · Action and reaction","मिशन 4 · क्रिया और प्रतिक्रिया"],["During cricket practice, Riya catches a fast ball. She moves her hands backwards while catching it to reduce the impact.","क्रिकेट अभ्यास के दौरान रिया तेज़ गेंद पकड़ती है। झटका कम करने के लिए वह गेंद पकड़ते समय अपने हाथ पीछे ले जाती है।"],["Which idea best explains why moving her hands backwards helps?","हाथ पीछे ले जाने से क्या फायदा होता है?"],["It increases the time taken to stop the ball, reducing the average force.","इससे गेंद को रोकने में ज़्यादा समय लगता है और औसत बल कम हो जाता है।"],["It makes the ball heavier.","इससे गेंद भारी हो जाती है।"],["It removes the ball's momentum instantly.","इससे गेंद का संवेग तुरंत खत्म हो जाता है।"],["It changes action and reaction into the same force on one object.","इससे क्रिया और प्रतिक्रिया एक ही वस्तु पर लगने वाला एक बल बन जाते हैं।"],["For the same change in momentum, a longer stopping time means a smaller average force.","संवेग में बराबर बदलाव के लिए, रोकने का समय ज़्यादा होने पर औसत बल कम होता है।"],["Exactly! Increasing the time to stop the ball reduces the average force on Riya's hands. This connects force with change in momentum.","बिल्कुल! गेंद को रोकने का समय बढ़ाने से रिया के हाथों पर लगने वाला औसत बल कम होता है। यह बल को संवेग में बदलाव से जोड़ता है।"],["You connected a sports technique to a scientific principle and explained the cause.","आपने खेल की एक तकनीक को विज्ञान के नियम से जोड़कर उसका कारण समझाया।"],["Debug the physics code","भौतिक विज्ञान के कोड की गलती सुधारें"],["Mission 5 · Find the error","मिशन 5 · गलती पहचानें"],["Dev is writing a simple program to calculate force. He enters mass = 4 kg and acceleration = 3 m/s². His program says: force = mass + acceleration.","देव बल निकालने के लिए एक आसान प्रोग्राम लिख रहा है। वह द्रव्यमान = 4 kg और त्वरण = 3 m/s² डालता है। उसका प्रोग्राम कहता है: बल = द्रव्यमान + त्वरण।"],["What should Dev change in his algorithm?","देव को अपने चरणों में क्या बदलना चाहिए?"],["force = mass - acceleration","बल = द्रव्यमान - त्वरण"],["force = mass × acceleration","बल = द्रव्यमान × त्वरण"],["force = mass ÷ acceleration","बल = द्रव्यमान ÷ त्वरण"],["force = acceleration - mass","बल = त्वरण - द्रव्यमान"],["Newton's second law says F = m × a. Check which operation is missing.","न्यूटन का दूसरा नियम कहता है F = m × a। देखें कि कौन-सी गणितीय क्रिया छूट गई है।"],["You fixed the bug! Force = 4 × 3 = 12 N. The correct operation is multiplication, not addition.","आपने गलती ठीक कर दी! बल = 4 × 3 = 12 N। सही क्रिया जोड़ना नहीं, गुणा करना है।"],["You debugged an algorithm by comparing its operation with the rule it must follow.","आपने चरणों में दी गई गणितीय क्रिया की तुलना सही नियम से करके गलती सुधारी।"],["MISSION ","मिशन "],[" OF "," / "],[" solved"," पूरे"],["Choose an answer, then check it.","एक जवाब चुनें, फिर उसे जाँचें।"],["Mission solved! You can try it again or move to another mission.","मिशन पूरा! आप इसे फिर से कर सकते हैं या अगले मिशन पर जा सकते हैं।"],["Check my answer","अपना जवाब जाँचें"],["Show a hint","संकेत दिखाएँ"],["Previous","पिछला"],["Next mission →","अगला मिशन →"],["Choose one answer first, then click Check my answer.","पहले एक जवाब चुनें, फिर 'अपना जवाब जाँचें' पर क्लिक करें।"],["💡 Hint: ","💡 संकेत: "],["🎉 Correct! ","🎉 सही! "],[" Computational thinking: "," कंप्यूटेशनल थिंकिंग: "],["Not quite. Try again! ","अभी सही नहीं। फिर कोशिश करें!"],["Enter valid values","सही मान भरें"]].slice().sort((a,b)=>b[0].length-a[0].length);
+ const original=new WeakMap(); let hindi=true; let observer;
+ function translateNode(node){
+   if(node.nodeType===Node.TEXT_NODE){
+     if(!original.has(node)) original.set(node,node.nodeValue);
+     const source=original.get(node);
+     if(!hindi){if(node.nodeValue!==source)node.nodeValue=source;return;}
+     let value=source;
+     for(const [en,hi] of pairs){if(en) value=value.split(en).join(hi);}
+     if(node.nodeValue!==value)node.nodeValue=value;
+   } else if(node.nodeType===Node.ELEMENT_NODE){
+     for(const attr of ["title","aria-label","placeholder"]){
+       if(node.hasAttribute(attr)){
+         const key="data-original-"+attr;
+         if(!node.hasAttribute(key))node.setAttribute(key,node.getAttribute(attr));
+         let v=node.getAttribute(key);
+         if(hindi) for(const [en,hi] of pairs) v=v.split(en).join(hi);
+         node.setAttribute(attr,v);
+       }
+     }
+     node.childNodes.forEach(translateNode);
+   }
+ }
+ function scan(){translateNode(document.body);}
+ const btn=document.getElementById("languageToggle");
+ btn.addEventListener("click",()=>{
+   hindi=!hindi;document.documentElement.lang=hindi?"hi":"en";
+   btn.textContent=hindi?"English":"हिन्दी";
+   scan();
+ });
+ scan();
+ observer=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(translateNode)));
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script></body></html>
