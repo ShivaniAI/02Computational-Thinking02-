@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ROBO-MATH — Become the Human Robot</title>
@@ -13,7 +13,7 @@ button{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:poin
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:#101a2e;border-radius:12px;padding:10px;text-align:center}.stat strong{display:block;color:var(--yellow);font-size:22px}.feedback{padding:12px;border-radius:12px;background:#101a2e;color:var(--muted);margin-top:12px;min-height:48px}.task{background:#101a2e;border-left:3px solid var(--pink);padding:12px;border-radius:10px;margin:10px 0}footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}header{padding-top:20px}}
 </style></head><body>
-<header><div class="hero"><div class="brand">A COMPUTATIONAL THINKING + MATHEMATICS GAME</div><h1>🤖 Become the Human Robot</h1><p>Think like a programmer. Move like a mathematician. Plan a route on the coordinate plane, use integers, and debug your instructions.</p></div><div class="pill">GRADE 9 · THEME 02</div></header>
+<header><div class="hero"><div class="brand">A COMPUTATIONAL THINKING + MATHEMATICS GAME</div><h1>🤖 Become the Human Robot</h1><p>Think like a programmer. Move like a mathematician. Plan a route on the coordinate plane, use integers, and debug your instructions.</p></div><div class="pill">GRADE 9 · THEME 02</div><button type="button" id="languageToggle" aria-label="Change language" style="border:1px solid #8ba49a;border-radius:999px;padding:8px 13px;background:#fffefa;color:#245c49;font-weight:800;cursor:pointer;white-space:nowrap">English</button></header>
 <main><div class="layout"><section class="card"><h2>🎮 Mission control</h2><div class="missions"><button class="mission active" data-level="0">1 · Coordinate Explorer</button><button class="mission secondary" data-level="1">2 · Integer Mission</button><button class="mission secondary" data-level="2">3 · Debug the Route</button></div>
 <div class="task" id="task">Mission 1: Reach the energy crystal at (3, 2). Start at (0, 0). Build a sequence of moves.</div><div class="gridwrap"><canvas id="board" width="600" height="600" aria-label="Coordinate grid game board"></canvas></div>
 <div class="controls"><button class="secondary" data-move="up">⬆️</button><button class="secondary" data-move="left">⬅️</button><button class="secondary" data-move="down">⬇️</button><button class="secondary" data-move="right">➡️</button></div><div class="muted" style="margin:8px 0">Your algorithm (tap arrows to add instructions):</div><div class="commands" id="commands"><span class="muted">No commands yet…</span></div>
@@ -36,4 +36,41 @@ function reset(){pos=[...tasks[level].start];commands=[];steps=0;won=false;docum
 document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>add(b.dataset.move));document.getElementById('step').onclick=()=>{if(!commands.length)return;let c=commands.shift();if(!move(c))commands.unshift(c);render()};document.getElementById('run').onclick=()=>{let queue=[...commands];commands=[];let i=0;while(i<queue.length&&!won){if(!move(queue[i]))break;i++}commands=queue.slice(i);render()};document.getElementById('undo').onclick=()=>{commands.pop();render()};document.getElementById('reset').onclick=reset;
 document.querySelectorAll('.mission').forEach(b=>b.onclick=()=>{level=+b.dataset.level;document.querySelectorAll('.mission').forEach(x=>{x.classList.remove('active');x.classList.add('secondary')});b.classList.add('active');b.classList.remove('secondary');document.getElementById('task').textContent=tasks[level].title;reset()});
 document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>document.getElementById('quiz').textContent=b.dataset.answer==='(3, 2)'?'Correct! x increases by 3 and y increases by 2.':'Not quite. Remember: x is horizontal and y is vertical. Try again!');reset();
+</script>
+<script>
+(function(){
+ const pairs=[["A COMPUTATIONAL THINKING + MATHEMATICS GAME","कंप्यूटेशनल थिंकिंग + गणित का खेल"],["Think like a programmer. Move like a mathematician. Plan a route on the coordinate plane, use integers, and debug your instructions.","प्रोग्रामर की तरह सोचें और गणितज्ञ की तरह आगे बढ़ें। निर्देशांक तल पर रास्ता बनाएँ, पूर्णांकों का उपयोग करें और अपने निर्देशों की गलतियाँ सुधारें।"],["GRADE 9 · THEME 02","कक्षा 9 · थीम 02"],["🎮 Mission control","🎮 मिशन नियंत्रण"],["1 · Coordinate Explorer","1 · निर्देशांक खोजें"],["2 · Integer Mission","2 · पूर्णांक मिशन"],["3 · Debug the Route","3 · रास्ते की गलती सुधारें"],["Mission 1: Reach the energy crystal at (3, 2). Start at (0, 0). Build a sequence of moves.","मिशन 1: (3, 2) पर ऊर्जा क्रिस्टल तक पहुँचें। शुरुआत (0, 0) से करें। चलने के निर्देश क्रम से बनाएँ।"],["Your algorithm (tap arrows to add instructions):","आपके निर्देश (निर्देश जोड़ने के लिए तीरों पर टैप करें):"],["No commands yet…","अभी कोई निर्देश नहीं…"],["▶ Step","▶ एक कदम"],["⚡ Run all","⚡ सभी चलाएँ"],["↶ Undo","↶ वापस लें"],["↻ Reset","↻ फिर शुरू करें"],["Steps taken","चले गए कदम"],["Robot position","रोबोट की स्थिति"],["Tip: A sequence is an ordered list of instructions. Try planning before you run!","सुझाव: निर्देशों का सही क्रम एक सूची बनाता है। चलाने से पहले रास्ते की योजना बनाएँ!"],["🧠 Think like a coder","🧠 कोडर की तरह सोचें"],["A robot follows instructions exactly. Your job is to design an algorithm that reaches the goal safely.","रोबोट दिए गए निर्देशों का ठीक-ठीक पालन करता है। आपका काम सुरक्षित तरीके से लक्ष्य तक पहुँचने के लिए चरण बनाना है।"],["Mission briefing","मिशन की जानकारी"],["Coordinates:","निर्देशांक:"],["(x, y) tells the robot its position.","(x, y) रोबोट की जगह बताता है।"],["Integers:","पूर्णांक:"],["left/down are negative directions; right/up are positive.","बाएँ/नीचे ऋणात्मक दिशा हैं; दाएँ/ऊपर धनात्मक दिशा हैं।"],["Sequencing:","क्रम:"],["instructions must be in the correct order.","निर्देश सही क्रम में होने चाहिए।"],["Debugging:","गलती सुधारना:"],["find and fix a route that does not work.","गलत रास्ते को पहचानें और ठीक करें।"],["Quick challenge","छोटी चुनौती"],["If the robot moves 3 units right and 2 units up from (0, 0), where will it land?","यदि रोबोट (0, 0) से 3 इकाई दाएँ और 2 इकाई ऊपर चलता है, तो वह कहाँ पहुँचेगा?"],["Choose an answer to check your thinking.","अपनी सोच जाँचने के लिए एक उत्तर चुनें।"],["Reflection","सोचें और बताएँ"],["What changed when you changed the order of your instructions? How did you debug your route?","निर्देशों का क्रम बदलने पर क्या बदला? आपने अपने रास्ते की गलती कैसे सुधारी?"],["← Back to activity hub","← गतिविधियों के मुख्य पृष्ठ पर जाएँ"],["ROBO-MATH · Learn mathematics through algorithms, experimentation and play.","ROBO-MATH · चरणों, प्रयोगों और खेल के ज़रिए गणित सीखें।"],["Mission 1: Reach the energy crystal at (3, 2). Start at (0, 0). Build a sequence of moves.","मिशन 1: (3, 2) पर ऊर्जा क्रिस्टल तक पहुँचें। शुरुआत (0, 0) से करें। चलने के निर्देश क्रम से बनाएँ।"],["Plan: 3 moves right and 2 moves up.","योजना: 3 कदम दाएँ और 2 कदम ऊपर जाएँ।"],["Mission 2: Navigate from (-3, -2) to (1, 1). Avoid the blocked point (0, 0). Use positive and negative coordinates.","मिशन 2: (-3, -2) से (1, 1) तक जाएँ। बंद बिंदु (0, 0) से बचें। धनात्मक और ऋणात्मक निर्देशांकों का उपयोग करें।"],["Try moving up and right, but route around (0, 0).","ऊपर और दाएँ जाने की कोशिश करें, लेकिन (0, 0) के आसपास से रास्ता बनाएँ।"],["Mission 3: Debug challenge! Reach (2, -1) from (-2, 2). The two marked points are blocked. Test a route and correct it if needed.","मिशन 3: गलती सुधारने की चुनौती! (-2, 2) से (2, -1) तक पहुँचें। निशान लगे दो बिंदु बंद हैं। रास्ता आज़माएँ और ज़रूरत हो तो ठीक करें।"],["Think in x and y changes. Avoid both blocked cells.","x और y में होने वाले बदलाव सोचें। दोनों बंद खानों से बचें।"],["Boundary reached! The robot cannot move outside the grid.","सीमा आ गई! रोबोट ग्रिड के बाहर नहीं जा सकता।"],["Debug your route.","अपने रास्ते की गलती सुधारें।"],["Mission complete! You reached","मिशन पूरा! आप यहाँ पहुँच गए"],["in","में"],["points.","अंक।"],["Moved ","चले "],["Current position:","अभी की स्थिति:"],["Keep going!","आगे बढ़ते रहें!"],["Correct! x increases by 3 and y increases by 2.","सही! x में 3 की और y में 2 की वृद्धि होती है।"],["Not quite. Remember: x is horizontal and y is vertical. Try again!","अभी सही नहीं। याद रखें: x क्षैतिज और y ऊर्ध्वाधर दिशा है। फिर कोशिश करें!"]].slice().sort((a,b)=>b[0].length-a[0].length);
+ const original=new WeakMap(); let hindi=true; let observer;
+ function translateNode(node){
+   if(node.nodeType===Node.TEXT_NODE){
+     if(!original.has(node)) original.set(node,node.nodeValue);
+     const source=original.get(node);
+     if(!hindi){if(node.nodeValue!==source)node.nodeValue=source;return;}
+     let value=source;
+     for(const [en,hi] of pairs){if(en) value=value.split(en).join(hi);}
+     if(node.nodeValue!==value)node.nodeValue=value;
+   } else if(node.nodeType===Node.ELEMENT_NODE){
+     for(const attr of ["title","aria-label","placeholder"]){
+       if(node.hasAttribute(attr)){
+         const key="data-original-"+attr;
+         if(!node.hasAttribute(key))node.setAttribute(key,node.getAttribute(attr));
+         let v=node.getAttribute(key);
+         if(hindi) for(const [en,hi] of pairs) v=v.split(en).join(hi);
+         node.setAttribute(attr,v);
+       }
+     }
+     node.childNodes.forEach(translateNode);
+   }
+ }
+ function scan(){translateNode(document.body);}
+ const btn=document.getElementById("languageToggle");
+ btn.addEventListener("click",()=>{
+   hindi=!hindi;document.documentElement.lang=hindi?"hi":"en";
+   btn.textContent=hindi?"English":"हिन्दी";
+   scan();
+ });
+ scan();
+ observer=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(translateNode)));
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
 </script></body></html>
